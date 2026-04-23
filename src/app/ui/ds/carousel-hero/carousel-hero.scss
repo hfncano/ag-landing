@@ -1,0 +1,363 @@
+@use '../../../../styles/tokens' as *;
+
+/* ================================
+   HERO CAROUSEL - DIGITAL CURATOR
+================================ */
+
+/* CONTENEDOR PRINCIPAL */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #131313;
+}
+
+/* ================================
+   SLIDES
+================================ */
+.hero__slide {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  pointer-events: none;
+
+  &.active {
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+  }
+}
+
+/* ================================
+   IMAGEN
+================================ */
+.hero__slide-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* look cinematográfico */
+    filter: brightness(0.4) saturate(0.9);
+
+    transform: scale(1.05);
+    transition: transform 6s ease;
+  }
+}
+
+/* leve zoom mientras está activo */
+.hero__slide.active .hero__slide-image img {
+  transform: scale(1.12);
+}
+
+/* overlay editorial */
+.hero__slide-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    #131313 10%,
+    rgba(19, 19, 19, 0.6) 40%,
+    transparent 70%
+  );
+}
+
+/* ================================
+   CONTENIDO
+================================ */
+.hero__slide-content {
+  position: relative;
+  z-index: 2;
+
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 0 16px;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+/* animación de entrada */
+.hero__slide.active .hero__slide-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================================
+   TEXTO
+================================ */
+.title {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(3rem, 6vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+
+  margin-bottom: 32px;
+  color: #e5e2e1;
+
+  span {
+    color: #e9c176;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+.subtitle {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+
+  color: #c5c6ca;
+  opacity: 0.8;
+
+  margin-bottom: 48px;
+}
+
+/* ================================
+   BOTÓN
+================================ */
+.btn-primary {
+  background: #e9c176;
+  color: #412d00;
+
+  padding: 18px 48px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+
+  border-radius: 2px;
+
+  box-shadow: 0 32px 64px -10px rgba(0, 0, 0, 0.4);
+
+  transition: all 0.4s ease;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+/* ================================
+   CONTROLES
+================================ */
+.hero__controls {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  right: 48px;
+  z-index: 20;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* hint izquierda */
+.hero__controls .hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba(233, 193, 118, 0.6);
+
+  .line {
+    width: 48px;
+    height: 1px;
+    background: rgba(233, 193, 118, 0.4);
+  }
+}
+
+/* acciones derecha */
+.hero__controls .actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* flechas */
+.arrows {
+  display: flex;
+  gap: 12px;
+
+  button {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(233, 193, 118, 0.2);
+
+    background: transparent;
+    color: #e9c176;
+
+    cursor: pointer;
+    font-size: 18px;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(233, 193, 118, 0.1);
+    }
+  }
+}
+
+/* indicadores */
+.dots {
+  display: flex;
+  gap: 8px;
+
+  span {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: rgba(233, 193, 118, 0.2);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &.active {
+      background: #e9c176;
+      transform: scale(1.2);
+    }
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+
+  .title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero__controls {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .arrows button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// .ag-hero__carousel {
+//   position: relative;
+//   width: 100%;
+//   height: 800px;
+//   overflow: hidden;
+
+//   .carousel-track {
+//     display: flex;
+//     transition: transform 0.8s ease-in-out;
+//     height: 100%;
+//   }
+
+//   .carousel-track__slide {
+//     min-width: 100%;
+//     height: 100%;
+//     background-size: cover;
+//     background-position: center;
+//     position: relative;
+
+//     .carousel-track__overlay {
+//       position: absolute;
+//       inset: 0;
+//       background: linear-gradient(to right, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.2));
+//     }
+
+//     .carousel-track__content {
+//       position: absolute;
+//       top: 50%;
+//       left: 8%;
+//       transform: translateY(-50%);
+//       color: #fff;
+//       max-width: 600px;
+
+//       h1 {
+//         font-size: 4rem;
+//         font-weight: 600;
+//         margin-bottom: 1rem;
+//         letter-spacing: 1px;
+//       }
+
+//       p {
+//         font-size: 1.2rem;
+//         line-height: 1.6;
+//         opacity: 0.9;
+//       }
+//     }
+//   }
+
+//   /* CONTROLES */
+//   .carousel-track__controls {
+//     position: absolute;
+//     bottom: 40px;
+//     right: 40px;
+//     display: flex;
+//     align-items: center;
+//     gap: 15px;
+
+//     button {
+//       background: rgba(255, 255, 255, 0.1);
+//       border: 1px solid rgba(255, 255, 255, 0.4);
+//       color: white;
+//       width: 40px;
+//       height: 40px;
+//       border-radius: 50%;
+//       cursor: pointer;
+//       font-size: 18px;
+//       transition: all 0.3s ease;
+
+//       &:hover {
+//         background: white;
+//         color: black;
+//       }
+//     }
+
+//     .carousel-track__controls-dots {
+//       display: flex;
+//       gap: 8px;
+
+//       span {
+//         width: 10px;
+//         height: 10px;
+//         border-radius: 50%;
+//         background: rgba(255, 255, 255, 0.4);
+//         cursor: pointer;
+//         transition: all 0.3s;
+
+//         &.active {
+//           background: white;
+//           transform: scale(1.2);
+//         }
+//       }
+//     }
+//   }
+// }

@@ -1,0 +1,28 @@
+<section class="categories">
+  <div class="categories__header">
+    <div class="left">
+      <span class="eyebrow">Activos Curados</span>
+      <h2>Obras Maestras de Ingeniería y Arquitectura</h2>
+    </div>
+
+    <div class="right">
+      Cada adquisición en nuestro portafolio es examinada por su importancia histórica, integridad
+      arquitectónica y lujo inigualable.
+    </div>
+  </div>
+
+  <div class="categories__grid">
+    @for (category of categories; track $index) {
+      <div class="category-card" [ngClass]="category.size">
+        <img [src]="category.image" [alt]="category.name" />
+
+        <div class="overlay"></div>
+
+        <div class="content">
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.count }} disponibles</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

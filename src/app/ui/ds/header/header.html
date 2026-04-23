@@ -1,0 +1,25 @@
+<div class="ag-header">
+  <div class="ag-header__toolbar">
+    <mat-toolbar>
+      <button matIconButton class="toolbar__menu-icon" aria-label="menu icon">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="toolbar__title">AltaGama</span>
+      <span class="toolbar__spacer"></span>
+
+      <button matIconButton class="toolbar__menu-icon" aria-label="user icon">
+        <mat-icon>person</mat-icon>
+      </button>
+    </mat-toolbar>
+  </div>
+  <div class="ag-header__second-menu">
+    <ul>
+      @for (item of submenu; let i = $index; track i) {
+        <li>
+          <a href="#">{{ item }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

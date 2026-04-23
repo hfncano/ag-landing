@@ -1,0 +1,75 @@
+<section class="rental">
+  <div class="rental__container">
+    <!-- ================= IMAGE ================= -->
+    <div class="rental__image">
+      <div class="image-wrapper">
+        <img src="main/luxury_travel.jpg" alt="Luxury Car" />
+      </div>
+
+      <!-- marco decorativo -->
+      <div class="frame"></div>
+
+      <!-- badge -->
+      <div class="badge">
+        <span class="value">24/7</span>
+        <span class="label">Soporte Concierge</span>
+      </div>
+    </div>
+
+    <!-- ================= FORM ================= -->
+    <div class="rental__content">
+      <span class="eyebrow">Leasing Exótico</span>
+
+      <h2>Viajes Automotrices a Medida</h2>
+
+      <p>
+        Experimente las marcas más exclusivas del mundo a través de nuestro programa de alquiler
+        personalizado.
+      </p>
+
+      <form [formGroup]="form" class="form">
+        <!-- Nombre -->
+        <mat-form-field appearance="fill">
+          <mat-label>Nombre Completo</mat-label>
+          <input matInput formControlName="name" />
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <!-- Vehículo -->
+        <mat-form-field appearance="fill">
+          <mat-label>Selección de Vehículo</mat-label>
+          <mat-select formControlName="vehicle">
+            @for (vehicle of vehicles; track $index) {
+              <mat-option [value]="vehicle">
+                {{ vehicle }}
+              </mat-option>
+            }
+          </mat-select>
+          <mat-icon matSuffix>directions_car</mat-icon>
+        </mat-form-field>
+
+        <!-- Fechas -->
+        <div class="row">
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Llegada</mat-label>
+            <input matInput [matDatepicker]="start" formControlName="startDate" />
+            <mat-datepicker-toggle matSuffix [for]="start"></mat-datepicker-toggle>
+            <mat-datepicker #start></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Salida</mat-label>
+            <input matInput [matDatepicker]="end" formControlName="endDate" />
+            <mat-datepicker-toggle matSuffix [for]="end"></mat-datepicker-toggle>
+            <mat-datepicker #end></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <button mat-flat-button class="submit-btn">
+          Solicitar Presupuesto
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

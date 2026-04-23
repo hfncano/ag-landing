@@ -1,0 +1,55 @@
+<div class="carousel-container">
+  <!-- Botones de navegación laterales -->
+  <button class="nav-button prev" (click)="prevImage()" aria-label="Imagen anterior">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M15 18L9 12L15 6"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <!-- Contenedor del slide con transición -->
+  <div class="slide-wrapper">
+    <div class="slide-container" [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'">
+      @for (image of propertyImages; track image.id; let i = $index) {
+        <div class="slide">
+          <img [src]="image.src" [alt]="image.alt" class="main-image" />
+
+          <div class="image-info">
+            <h3 class="image-title">{{ image.title }}</h3>
+            <p class="image-description">{{ image.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Botón siguiente -->
+  <button class="nav-button next" (click)="nextImage()" aria-label="Siguiente imagen">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M9 18L15 12L9 6"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <!-- Indicadores de puntos modernos -->
+  <div class="dots-container">
+    @for (image of propertyImages; track image.id; let i = $index) {
+      <div
+        class="dot"
+        [class.active]="i === currentIndex()"
+        (click)="goToImage(i)"
+        [attr.aria-label]="'Ir a imagen ' + (i + 1)"
+      ></div>
+    }
+  </div>
+</div>

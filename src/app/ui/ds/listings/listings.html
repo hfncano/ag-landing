@@ -1,0 +1,38 @@
+<section class="listings">
+  <div class="listings__header">
+    <span class="eyebrow">La Selección</span>
+    <h2>Los Activos más Exclusivos</h2>
+    <p>
+      Nuestros listados más exclusivos, actualmente disponibles para adquisición o alquiler privado
+      a través de nuestra red global.
+    </p>
+  </div>
+  
+  <div class="listings__grid">
+    @for (item of listings; track $index) {
+      <div class="listing-card">
+        <div class="listing-card__image">
+          <img [src]="item.image" [alt]="item.title" />
+          <div class="badge">
+            {{ item.type }}
+          </div>
+          <div class="gradient"></div>
+        </div>
+        <div class="listing-card__content">
+          <h3>
+            {{ item.title }}
+          </h3>
+          <p class="description">
+            {{ item.description }}
+          </p>
+          <div class="footer">
+            <span class="price">
+              {{ item.price }}
+            </span>
+            <button class="action">→</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<section class="hero">
+  @for (slide of slides; let i = $index; track i) {
+    <div class="hero__slide" [class.active]="i === currentIndex()">
+      <div class="hero__slide-image">
+        <img [src]="slide.image" [alt]="slide.alt" />
+      </div>
+      <div class="hero__slide-content">
+        <div>
+          <h1 class="title">
+            {{ slide.titleLine1 }} <br />
+            <span>{{ slide.titleHighlight }}</span>
+          </h1>
+
+          <p class="subtitle">
+            {{ slide.subtitle }}
+          </p>
+
+          <button class="btn-primary">
+            {{ slide.cta }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="hero__controls">
+    <div class="hint">
+      <div class="line"></div>
+      <span>Deslizar para descubrir</span>
+    </div>
+    <div class="actions">
+      <div class="arrows">
+        <button (click)="prev()">‹</button>
+        <button (click)="next()">›</button>
+      </div>
+      <div class="dots">
+        @for (slide of slides; let i = $index; track i) {
+          <span [class.active]="i === currentIndex()" (click)="goTo(i)"></span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

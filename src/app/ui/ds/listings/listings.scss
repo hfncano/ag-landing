@@ -1,0 +1,214 @@
+/* =====================================
+   LISTINGS - DIGITAL CURATOR
+===================================== */
+
+.listings {
+  padding: 120px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+.listings__header {
+  text-align: center;
+  margin-bottom: 96px;
+
+  .eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: #e9c176;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #e5e2e1;
+    margin-bottom: 24px;
+  }
+
+  p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(197, 198, 202, 0.6);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+}
+
+/* =====================================
+   GRID
+===================================== */
+.listings__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+/* =====================================
+   CARD
+===================================== */
+.listing-card {
+  cursor: pointer;
+  transition: transform 0.5s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* =====================================
+   IMAGE
+===================================== */
+.listing-card__image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1c1b1b;
+  margin-bottom: 32px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: scale(1.05);
+    transition:
+      transform 1.2s ease,
+      filter 0.6s ease;
+
+    filter: brightness(0.85);
+  }
+
+  /* zoom elegante */
+  .listing-card:hover & img {
+    transform: scale(1.12);
+    filter: brightness(1);
+  }
+
+  /* overlay */
+  .gradient {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to top, rgba(19, 19, 19, 0.9), rgba(19, 19, 19, 0.4), transparent);
+
+    transition: opacity 0.5s ease;
+  }
+
+  /* badge */
+  .badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    background: rgba(19, 19, 19, 0.6);
+    backdrop-filter: blur(12px);
+
+    padding: 8px 14px;
+
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    color: #e9c176;
+
+    border: 1px solid rgba(233, 193, 118, 0.2);
+  }
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+.listing-card__content {
+  h3 {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.6rem;
+    color: #e5e2e1;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(197, 198, 202, 0.7);
+
+    line-height: 1.6;
+    margin-bottom: 24px;
+
+    /* hover reveal */
+    opacity: 0.7;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+  }
+
+  /* reveal suave */
+  .listing-card:hover & .description {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .price {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #e9c176;
+  }
+
+  .action {
+    background: transparent;
+    border: none;
+
+    font-size: 18px;
+    color: rgba(197, 198, 202, 0.4);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    transform: translateX(0);
+  }
+
+  .listing-card:hover & .action {
+    color: #e9c176;
+    transform: translateX(6px);
+  }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media (max-width: 1024px) {
+  .listings__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .listings {
+    padding: 80px 20px;
+  }
+
+  .listings__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .listing-card__image {
+    aspect-ratio: 4 / 5;
+  }
+}
